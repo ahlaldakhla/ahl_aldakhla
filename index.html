@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B3D2E">
+  <meta name="description" content="أهل الدخلة - قريتنا تجمعنا">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>أهل الدخلة</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icon.svg" alt="" class="brand-icon">
+      <div><strong>أهل الدخلة</strong><small>قريتنا تجمعنا</small></div>
+    </div>
+    <button class="icon-button" id="menuButton" aria-label="القائمة">☰</button>
+  </header>
+
+  <main>
+    <section id="loginView" class="login-card">
+      <div class="hero-mark"><img src="icon.svg" alt="شعار أهل الدخلة"></div>
+      <h1>مرحبًا بك في أهل الدخلة</h1>
+      <p class="muted">منصة أبناء القرية في الداخل والاغتراب</p>
+      <form id="loginForm">
+        <label>اسم المستخدم<input id="username" autocomplete="username" placeholder="أدخل اسم المستخدم" required></label>
+        <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" required></label>
+        <button class="primary" type="submit">تسجيل الدخول</button>
+      </form>
+      <button class="text-button" id="showRequest">طلب إنشاء حساب جديد</button>
+      <p class="tiny">يتم تفعيل الحساب بعد مراجعة الإدارة وموافقتها.</p>
+      <div id="requestPanel" class="request-panel hidden">
+        <h2>طلب حساب جديد</h2>
+        <form id="requestForm">
+          <label>الاسم الكامل<input id="fullName" required placeholder="الاسم كما يعرفك به أهل القرية"></label>
+          <label>اسم المستخدم المطلوب<input id="newUsername" required minlength="4" placeholder="مثال: ahmed123"></label>
+          <label>وسيلة تواصل<input id="contact" required placeholder="رقم هاتف أو وسيلة تواصل"></label>
+          <label>ملاحظة للإدارة<textarea id="note" rows="2" placeholder="اختياري"></textarea></label>
+          <button class="primary" type="submit">إرسال طلب التسجيل</button>
+        </form>
+        <p id="requestMessage" class="tiny" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="homeView" class="hidden">
+      <section class="welcome">
+        <div><span>مرحبًا بك في</span><h1>أهل الدخلة</h1><p>الدخلة تجمعنا.. وتعاوننا يبني مستقبلنا</p></div>
+        <img src="icon.svg" alt="" class="welcome-logo">
+      </section>
+      <section class="village-photo">
+        <img src="village.webp" alt="مشهد جوي لقرية الدخلة ومدرجاتها وطرقاتها">
+        <div class="photo-caption">الدخلة.. أرضنا وأهلنا وذكرياتنا</div>
+      </section>
+      <section class="landmarks">
+        <div class="section-heading"><h2>معالم الدخلة</h2><span>مدرستنا وملعبنا</span></div>
+        <article class="landmark-feature">
+          <img src="school-stadium-overview.webp" alt="تصور يجمع مدرسة الفجر الجديد وملعب الفجر الجديد">
+          <div class="landmark-overlay">
+            <strong>معًا نبني مستقبل الدخلة</strong>
+            <span>مدرسة الفجر الجديد وملعب الفجر الجديد</span>
+          </div>
+        </article>
+        <div class="landmark-grid">
+          <article class="landmark-card">
+            <img src="school.webp" alt="واجهة مدرسة الفجر الجديد بالدخلة">
+            <div><strong>مدرسة الفجر الجديد</strong><span>منارة العلم والتعليم في القرية</span></div>
+          </article>
+          <article class="landmark-card">
+            <img src="stadium-night.webp" alt="تصميم ملعب الفجر الجديد بإضاءته ومدرجاته">
+            <div><strong>ملعب الفجر الجديد</strong><span>مساحة للرياضة واللقاء</span></div>
+          </article>
+        </div>
+      </section>
+      <div class="section-heading"><h2>الخدمات الرئيسية</h2><span>اختر القسم</span></div>
+      <section class="tiles">
+        <button class="tile" data-section="news"><b>📰</b><span>أخبار وإعلانات</span></button>
+        <button class="tile" data-section="fund"><b>🤝</b><span>صندوق الغُرم</span></button>
+        <button class="tile" data-section="projects"><b>🏗️</b><span>مشاريع القرية</span></button>
+        <button class="tile" data-section="aid"><b>💚</b><span>المساعدات الإنسانية</span></button>
+        <button class="tile" data-section="events"><b>📅</b><span>المناسبات</span></button>
+        <button class="tile" data-section="directory"><b>👥</b><span>دليل الأهالي</span></button>
+        <button class="tile" data-section="map"><b>📍</b><span>خريطة القرية</span></button>
+        <button class="tile" data-section="ideas"><b>💡</b><span>المقترحات والشكاوى</span></button>
+      </section>
+      <section class="updates">
+        <div class="section-heading"><h2>آخر أخبار القرية</h2><span class="tag">تجريبي</span></div>
+        <article class="empty-state"><b>📣</b><p>ستظهر هنا الأخبار والإعلانات التي تنشرها إدارة التطبيق.</p></article>
+      </section>
+      <button class="logout" id="logoutButton">تسجيل الخروج</button>
+    </section>
+
+    <section id="sectionView" class="hidden subpage">
+      <button class="back" id="backButton">→ العودة للرئيسية</button>
+      <h1 id="sectionTitle"></h1>
+      <p id="sectionDescription" class="muted"></p>
+      <div class="empty-state"><b>قريبًا</b><p>هذا القسم ضمن خطة التطوير، وسيتم ربطه بقاعدة البيانات بعد إعداد الإدارة والصلاحيات.</p></div>
+    </section>
+  </main>
+
+  <footer>© أهل الدخلة — قريتنا تجمعنا</footer>
+  <script src="app.js"></script>
+</body>
+</html>
