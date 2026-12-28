@@ -25,10 +25,30 @@
       <h1>مرحبًا بك في أهل الدخلة</h1>
       <p class="muted">منصة أبناء القرية في الداخل والاغتراب</p>
       <form id="loginForm">
-        <label>اسم المستخدم<input id="username" autocomplete="username" placeholder="أدخل اسم المستخدم" required></label>
-        <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" required></label>
-        <button class="primary" type="submit">تسجيل الدخول</button>
-      </form>
+  <label>
+    البريد الإلكتروني
+    <input
+      id="username"
+      type="email"
+      autocomplete="username"
+      placeholder="أدخل البريد الإلكتروني"
+      required
+    >
+  </label>
+
+  <label>
+    كلمة المرور
+    <input
+      id="password"
+      type="password"
+      autocomplete="current-password"
+      placeholder="أدخل كلمة المرور"
+      required
+    >
+  </label>
+
+  <button class="primary" type="submit">تسجيل الدخول</button>
+</form>
       <button class="text-button" id="showRequest">طلب إنشاء حساب جديد</button>
       <p class="tiny">يتم تفعيل الحساب بعد مراجعة الإدارة وموافقتها.</p>
       <div id="requestPanel" class="request-panel hidden">
